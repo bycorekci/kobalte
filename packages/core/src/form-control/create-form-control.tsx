@@ -5,6 +5,8 @@ import {
 import { access } from "@solid-primitives/utils";
 import { isServer } from "@solidjs/web";
 
+import { useInheritedFormState } from "./inherited-form-state-context.ts";
+
 export type { CreateFormControlProps } from "@solid-primitives/a11y";
 
 export const FORM_CONTROL_PROP_NAMES = [
@@ -20,6 +22,21 @@ export function createFormControl(
 	props: Parameters<typeof _createFormControl>[0],
 ) {
 	const context = _createFormControl(props);
+
+	// A grouping component (e.g. `Fieldset`) may disable every form control
+	// rendered inside it. OR its state into the control's own `disabled`, so
+	// every part that reads `isDisabled()` or `dataset()` follows it.
+	const inherited = useInheritedFormState();
+
+	const isDisabled = (): boolean | undefined =>
+		inherited?.isDisabled() ? true : context.isDisabled();
+
+	const dataset: FormControlContextValue["dataset"] = inherited
+		? () => ({
+				...context.dataset(),
+				"data-disabled": isDisabled() ? "" : undefined,
+			})
+		: context.dataset;
 
 	// The parts register their id in an effect, and effects don't run on the
 	// server, so the associations between them (`for`, `aria-labelledby` and
@@ -44,6 +61,8 @@ export function createFormControl(
 
 	const formControlContext: FormControlContextValue = {
 		...context,
+		isDisabled,
+		dataset,
 		labelId,
 		fieldId,
 		descriptionId,
