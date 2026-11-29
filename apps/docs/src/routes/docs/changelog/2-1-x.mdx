@@ -1,0 +1,28 @@
+---
+title: Changelog v2.1.x
+sidebarTitle: v2.1.x
+---
+
+# {frontmatter.sidebarTitle}
+
+## v2.1.0
+
+**New features**
+
+- [New `CheckboxGroup` component](/docs/core/components/checkbox-group): manages a shared array value for a set of `Checkbox`es, with group label, description and error message, form submission under one name, and an optional select-all parent checkbox.
+- [New `TagsInput` component](/docs/core/components/tags-input): turns typed or pasted entries into editable, removable tags, with delimiters, max, validation, duplicate handling, form submission and screen reader announcements.
+- [New `Chip` component](/docs/core/components/chip): static, removable or checkable chips, and `Chip.Group` with single (radio) or multiple (checkbox) selection.
+- [New `ScrollArea` component](/docs/core/components/scroll-area): native scrolling with custom, stylable scrollbars, thumbs and corner.
+- [New `Command` component](/docs/core/components/command): a command palette with filtering, groups, keyboard navigation and a `Command.Dialog` variant.
+- [`Combobox.ControlItem`](/docs/core/components/combobox): opt-in keyboard navigation between selected-value chips in a multiple combobox, plus `Combobox.HiddenInputs`.
+- [New `Toolbar` component](/docs/core/components/toolbar): groups buttons and links with a single tab stop and arrow-key navigation.
+- [New `Field`](/docs/core/components/field) and [`Fieldset`](/docs/core/components/fieldset) components. Kobalte form controls nested in a disabled `Fieldset` are disabled too.
+- [New `PasswordInput` component](/docs/core/components/password-input): a text field with a show/hide password toggle.
+- [New `Clipboard` component](/docs/core/components/clipboard): copies a value to the clipboard and shows copied feedback.
+- [New `Editable` component](/docs/core/components/editable): click-to-edit inline text.
+- [Circular `Progress`](/docs/core/components/progress): new `Circle`, `CircleTrack` and `CircleRange` parts.
+- New utility components: [`VisuallyHidden`](/docs/core/components/visually-hidden), [`FocusScope`](/docs/core/components/focus-scope), [`Presence`](/docs/core/components/presence) and [`Portal`](/docs/core/components/portal).
+
+**Bug fixes**
+
+- `FileField` now reads its disabled state from the form control context.
