@@ -310,4 +310,36 @@ describe("createFormControl", () => {
 			warn.mockRestore();
 		});
 	});
+
+	describe("without a Form", () => {
+		it("keeps the base validation state and has no errors", () => {
+			const [state, setState] = createSignal<"valid" | "invalid" | undefined>(
+				"valid",
+			);
+			let context!: ReturnType<typeof createFormControl>["formControlContext"];
+
+			function Probe() {
+				const result = createFormControl({
+					name: "email",
+					validationState: state,
+				});
+				context = result.formControlContext;
+				return null;
+			}
+
+			render(() => <Probe />);
+
+			expect(context.validationState()).toBe("valid");
+			expect(context.dataset()["data-valid"]).toBe("");
+			expect(context.dataset()["data-invalid"]).toBeUndefined();
+			expect(context.errors()).toEqual([]);
+
+			setState("invalid");
+			flush();
+
+			expect(context.validationState()).toBe("invalid");
+			expect(context.dataset()["data-invalid"]).toBe("");
+			expect(context.errors()).toEqual([]);
+		});
+	});
 });

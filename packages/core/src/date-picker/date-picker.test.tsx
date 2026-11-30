@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@solidjs/testing-library";
 import { vi } from "vitest";
 
+import { Form } from "../form/index.tsx";
 import * as DatePicker from ".";
 
 function DatePickerExample(props: any) {
@@ -161,6 +162,19 @@ describe("DatePicker", () => {
 		};
 		expect(range.start.getDate()).toBe(10);
 		expect(range.end.getDate()).toBe(20);
+	});
+
+	it("marks the root invalid with a Form server error", () => {
+		render(() => (
+			<Form validationErrors={{ date: "Fully booked" }}>
+				<DatePickerExample selectionMode="single" name="date" />
+			</Form>
+		));
+
+		expect(screen.getAllByRole("group")[0]).toHaveAttribute(
+			"aria-invalid",
+			"true",
+		);
 	});
 
 	it("reflects invalid validation state on the input when value is outside min/max", () => {
