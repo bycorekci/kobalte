@@ -124,7 +124,7 @@ export function createSelectableCollection<
 		},
 	);
 
-	const { typeSelectHandlers } = createTypeSelect({
+	const { typeSelectHandlers, isTypeAheadActive } = createTypeSelect({
 		isDisabled: () => access(mergedProps.disallowTypeAhead),
 		keyboardDelegate: () => access(mergedProps.keyboardDelegate),
 		selectionManager: () => access(mergedProps.selectionManager),
@@ -558,6 +558,7 @@ export function createSelectableCollection<
 
 	return {
 		tabIndex,
+		isTypeAheadActive,
 		onKeyDown,
 		onMouseDown,
 		onFocusIn,
