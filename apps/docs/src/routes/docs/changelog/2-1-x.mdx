@@ -10,6 +10,11 @@ sidebarTitle: v2.1.x
 **New features**
 
 - [New `CheckboxGroup` component](/docs/core/components/checkbox-group): manages a shared array value for a set of `Checkbox`es, with group label, description and error message, form submission under one name, and an optional select-all parent checkbox.
+- [New `TreeView` component](/docs/core/components/tree-view): hierarchical expand/collapse with single or multiple selection, checkboxes with indeterminate parents, lazy loading and the full WAI-ARIA tree keyboard model. Backed by a new reusable `createTreeCollection` primitive.
+- [New `DateRangeField`](/docs/core/components/date-range-field) and [`TimeRangeField`](/docs/core/components/time-range-field) components: segmented, typed start and end inputs with range validation and form support.
+- [New `ColorPicker` component](/docs/core/components/color-picker): shares one color between the color components inside it, in a popover or inline, with display formats, an eye dropper and form support.
+- [New `ColorSwatchPicker` component](/docs/core/components/color-swatch-picker): a listbox of color swatches with two-dimensional keyboard navigation.
+- [New `Form` component](/docs/core/components/form): distributes server errors to Kobalte form controls by name, supports native or ARIA validation behaviour, and focuses the first invalid control on submit. `Field.ErrorMessage` gains a `match` prop for native constraint messages.
 - [New `TagsInput` component](/docs/core/components/tags-input): turns typed or pasted entries into editable, removable tags, with delimiters, max, validation, duplicate handling, form submission and screen reader announcements.
 - [New `Chip` component](/docs/core/components/chip): static, removable or checkable chips, and `Chip.Group` with single (radio) or multiple (checkbox) selection.
 - [New `ScrollArea` component](/docs/core/components/scroll-area): native scrolling with custom, stylable scrollbars, thumbs and corner.
@@ -26,3 +31,4 @@ sidebarTitle: v2.1.x
 **Bug fixes**
 
 - `FileField` now reads its disabled state from the form control context.
+- `DateField` no longer clears the other segments when one segment is cleared.
