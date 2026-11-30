@@ -7,6 +7,12 @@ import { type Accessor, createContext, useContext } from "solid-js";
 export interface InheritedFormStateValue {
 	/** Whether the descendant form controls are disabled. */
 	isDisabled: Accessor<boolean>;
+
+	/**
+	 * Whether the descendant form controls are read only. Optional: `Fieldset`
+	 * does not set it, `ColorPicker` does.
+	 */
+	isReadOnly?: Accessor<boolean>;
 }
 
 /**

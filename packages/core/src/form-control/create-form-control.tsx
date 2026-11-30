@@ -50,6 +50,9 @@ export function createFormControl(
 	const isDisabled = (): boolean | undefined =>
 		inherited?.isDisabled() ? true : context.isDisabled();
 
+	const isReadOnly = (): boolean | undefined =>
+		inherited?.isReadOnly?.() ? true : context.isReadOnly();
+
 	const dataset: FormControlContextValue["dataset"] =
 		inherited || form
 			? () => {
@@ -59,6 +62,7 @@ export function createFormControl(
 						"data-valid": state === "valid" ? "" : undefined,
 						"data-invalid": state === "invalid" ? "" : undefined,
 						"data-disabled": isDisabled() ? "" : undefined,
+						"data-readonly": isReadOnly() ? "" : undefined,
 					};
 				}
 			: context.dataset;
@@ -89,6 +93,7 @@ export function createFormControl(
 		validationState,
 		errors,
 		isDisabled,
+		isReadOnly,
 		dataset,
 		labelId,
 		fieldId,
