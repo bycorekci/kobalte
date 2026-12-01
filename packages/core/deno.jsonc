@@ -15,6 +15,7 @@
 		"./card": "./src/card/index.tsx",
 		"./checkbox": "./src/checkbox/index.tsx",
 		"./checkbox-group": "./src/checkbox-group/index.tsx",
+		"./chip": "./src/chip/index.tsx",
 		"./clipboard": "./src/clipboard/index.tsx",
 		"./collapsible": "./src/collapsible/index.tsx",
 		"./color-area": "./src/color-area/index.tsx",
